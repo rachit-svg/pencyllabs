@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Petrilabs Studio — Teacher Home</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.47.0/tabler-icons.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Noto+Sans+Devanagari:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pagebg:#E4E2DA; --screen:#F4F3EF; --surface:#FFFFFF; --track:#ECEAE2; --segActive:#FFFFFF; --segBorder:rgba(0,0,0,0.07);
+  --tPrimary:#1A1A18; --tSecondary:#5F5E5A; --tTertiary:#8A8980; --border:rgba(0,0,0,0.10);
+  --brand:#1D9E75; --brandInk:#0F6E56; --brandTint:#E1F5EE; --badgeBg:#D8D6CC; --badgeInk:#5F5E5A; --review:#8A3410; --danger:#E24B4A;
+}
+[data-theme="dark"]{
+  --pagebg:#0E0D0A; --screen:#1B1A15; --surface:#242219; --track:#302D25; --segActive:#3C3930; --segBorder:rgba(255,255,255,0.08);
+  --tPrimary:#F2F0E8; --tSecondary:#BDBBB1; --tTertiary:#908E84; --border:rgba(255,255,255,0.12);
+  --brand:#1D9E75; --brandInk:#5DCAA5; --brandTint:#123A2F; --badgeBg:#46433A; --badgeInk:#D6D4CA; --review:#F0997B; --danger:#E24B4A;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--pagebg);font-family:'Inter','Noto Sans Devanagari',sans-serif;-webkit-font-smoothing:antialiased;display:flex;justify-content:center;padding:22px 12px;transition:background .2s}
+html[lang="hi"] body{font-family:'Noto Sans Devanagari','Inter',sans-serif}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit;padding:0}
+.wrap{width:100%;max-width:404px}
+.controls{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-bottom:12px}
+.iconbtn{width:34px;height:34px;border-radius:99px;border:0.5px solid var(--border);background:var(--surface);color:var(--tSecondary);display:flex;align-items:center;justify-content:center;font-size:18px}
+.langtog{display:flex;background:var(--track);border-radius:99px;padding:2px}
+.langtog span{font-size:12px;font-weight:500;color:var(--tTertiary);padding:5px 12px;border-radius:99px;cursor:pointer}
+.langtog span.on{background:var(--brandTint);color:var(--brandInk)}
+.phone{background:var(--screen);border-radius:22px;border:0.5px solid var(--border);overflow:hidden}
+.hdr{display:flex;align-items:center;justify-content:space-between;padding:15px 16px}
+.brand{display:flex;align-items:center;gap:9px;font-size:18px;font-weight:500;color:var(--tPrimary)}
+.avatar{width:32px;height:32px;border-radius:50%;background:var(--brandTint);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:var(--brandInk)}
+.greet{padding:6px 16px 60px}
+.greet p{margin:0;font-size:22px;font-weight:500;color:var(--tSecondary);display:flex;align-items:center;gap:9px}
+.cards{padding:0 12px 4px}
+.ta-card{background:var(--surface);border:0.5px solid var(--border);border-radius:14px;margin-bottom:12px;overflow:hidden}
+.cardhead{width:100%;text-align:left;padding:14px 16px;cursor:pointer}
+.crow{display:flex;align-items:center;gap:14px}
+.code{font-size:24px;font-weight:500;color:var(--tPrimary)}
+.subj{font-size:24px;font-weight:500;color:var(--tSecondary)}
+.cnt{font-size:12px;color:var(--tTertiary);display:flex;align-items:center;gap:5px;margin-top:3px}
+.tgl{font-size:20px;color:var(--tTertiary);flex-shrink:0}
+.donut{position:relative;width:52px;height:52px;flex-shrink:0}
+.donut span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:var(--tPrimary)}
+.seg{display:flex;gap:3px;background:var(--track);border-radius:11px;padding:3px;margin-top:14px}
+.segbtn{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;padding:8px 4px;border-radius:8px;border:0.5px solid transparent;font-size:12px;color:var(--tTertiary)}
+.segbtn i{font-size:16px;color:var(--tTertiary)}
+.segbtn.segA{background:var(--segActive);border-color:var(--segBorder);color:var(--tPrimary)}
+.segbtn.segA i{color:var(--tPrimary)}
+.pp{font-size:9px;font-weight:500;padding:0 5px;border-radius:99px;line-height:1.7;background:var(--badgeBg);color:var(--badgeInk)}
+.cardbody{padding:0 16px 16px;border-top:0.5px solid var(--border)}
+.prompt{text-align:center;font-size:13px;color:var(--tTertiary);margin:18px 0 4px}
+.shrow{display:flex;align-items:center;justify-content:space-between;margin:16px 0 4px}
+.sl{font-size:12px;color:var(--tTertiary);font-weight:400;display:flex;align-items:center;gap:6px}
+.sl i{font-size:15px;color:var(--tTertiary)}
+.va{font-size:12px;font-weight:500;color:var(--tSecondary)}
+.topic{padding:11px 0;border-bottom:0.5px solid var(--border);cursor:pointer}
+.tline{display:flex;align-items:center;gap:9px}
+.tt{flex:1;font-size:14px;color:var(--tPrimary)}
+.trowc{font-size:16px;color:var(--tTertiary);flex-shrink:0}
+.tlesson{font-size:12px;color:var(--tTertiary);margin-top:2px}
+.assets{display:flex;gap:18px;margin-top:10px}
+.asset{position:relative;display:inline-flex;color:var(--tSecondary)}
+.asset i{font-size:18px}
+.asset .b{position:absolute;top:-5px;right:-7px;font-size:9px;font-weight:500;background:var(--badgeBg);color:var(--badgeInk);border-radius:99px;padding:0 4px;line-height:1.6}
+.meta{font-size:12px;color:var(--tTertiary)}
+.arow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:0.5px solid var(--border)}
+.atopic{font-size:14px;color:var(--tPrimary)}
+.acount{font-size:16px;font-weight:500;color:var(--review);line-height:1.2}
+.soon{margin:16px 0 2px;font-size:13px;color:var(--tTertiary)}
+.nav{display:flex;border-top:0.5px solid var(--border);background:var(--surface);padding:7px 4px 9px}
+.navbtn{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer}
+.navpill{display:flex;align-items:center;justify-content:center;height:30px;min-width:52px;border-radius:99px;position:relative}
+.navpill i{font-size:21px;color:var(--tTertiary)}
+.navlabel{font-size:11px;color:var(--tTertiary)}
+.navbtn.active .navpill{background:var(--brandTint)}
+.navbtn.active .navpill i,.navbtn.active .navlabel{color:var(--brandInk)}
+.navbtn.active .navlabel{font-weight:500}
+.navbadge{position:absolute;top:-1px;right:4px;min-width:15px;height:15px;border-radius:99px;background:var(--danger);color:#fff;font-size:9px;display:flex;align-items:center;justify-content:center;padding:0 3px;border:1.5px solid var(--surface)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="controls">
+    <button class="iconbtn" id="themeBtn" aria-label="Toggle theme"><i class="ti ti-moon"></i></button>
+    <div class="langtog" id="langTog">
+      <span data-l="en" class="on">EN</span>
+      <span data-l="hi">हिं</span>
+    </div>
+  </div>
+
+  <div class="phone" id="root">
+
+    <div class="hdr">
+      <span class="brand">
+        <svg viewBox="0 0 480 420" width="28" height="25" aria-hidden="true" style="display:block;">
+          <defs>
+            <linearGradient id="plTriBlue" x1="0" y1="0" x2="0.25" y2="1"><stop offset="0" stop-color="#5a82ff"></stop><stop offset="1" stop-color="#3b5fe6"></stop></linearGradient>
+            <linearGradient id="plCircPurple" x1="0.15" y1="0" x2="0.85" y2="1"><stop offset="0" stop-color="#8466ff"></stop><stop offset="1" stop-color="#6647f0"></stop></linearGradient>
+            <linearGradient id="plCyanFill" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#62e4f8"></stop><stop offset="1" stop-color="#34bee9"></stop></linearGradient>
+            <radialGradient id="plWhiteDot" cx="0.42" cy="0.4" r="0.72"><stop offset="0" stop-color="#ffffff"></stop><stop offset="0.78" stop-color="#ffffff"></stop><stop offset="1" stop-color="#eef1ff"></stop></radialGradient>
+            <clipPath id="plCircClip"><circle cx="300" cy="210" r="128"></circle></clipPath>
+          </defs>
+          <circle cx="300" cy="210" r="128" fill="url(#plCircPurple)"></circle>
+          <path transform="translate(15 0) translate(170.2 210) scale(1.35) translate(-170.2 -210)" d="M 96.3,147.82 L 96.3,272.18 A 38 38 0 0 0 153.3,305.09 L 261,242.91 A 38 38 0 0 0 261,177.09 L 153.3,114.91 A 38 38 0 0 0 96.3,147.82 Z" fill="url(#plTriBlue)"></path>
+          <g clip-path="url(#plCircClip)"><path transform="translate(15 0) translate(170.2 210) scale(1.35) translate(-170.2 -210)" d="M 96.3,147.82 L 96.3,272.18 A 38 38 0 0 0 153.3,305.09 L 261,242.91 A 38 38 0 0 0 261,177.09 L 153.3,114.91 A 38 38 0 0 0 96.3,147.82 Z" fill="url(#plCyanFill)"></path></g>
+          <circle cx="298" cy="210" r="46" fill="url(#plWhiteDot)"></circle>
+        </svg>
+        <span data-en="Petrilabs Studio" data-hi="पेट्रीलैब्स स्टूडियो">Petrilabs Studio</span>
+      </span>
+      <span class="avatar">SW</span>
+    </div>
+
+    <div class="greet"><p><i id="greetIcon" class="ti ti-sun" style="font-size:24px;color:#EF9F27;" aria-hidden="true"></i><span id="greetText">Good morning, Swati</span></p></div>
+
+    <div class="cards" id="cards"></div>
+
+    <div class="nav">
+      <div class="navbtn active"><span class="navpill"><i class="ti ti-home" aria-hidden="true"></i></span><span class="navlabel" data-en="Home" data-hi="होम">Home</span></div>
+      <div class="navbtn"><span class="navpill"><i class="ti ti-school" aria-hidden="true"></i></span><span class="navlabel" data-en="Teach" data-hi="पढ़ाएँ">Teach</span></div>
+      <div class="navbtn"><span class="navpill"><i class="ti ti-checklist" aria-hidden="true"></i><span class="navbadge">99+</span></span><span class="navlabel" data-en="Assess" data-hi="आकलन">Assess</span></div>
+      <div class="navbtn"><span class="navpill"><i class="ti ti-chart-histogram" aria-hidden="true"></i></span><span class="navlabel" data-en="Analytics" data-hi="विश्लेषण">Analytics</span></div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+var T={
+  teach:{en:'Teach',hi:'पढ़ाएँ'}, assess:{en:'Assess',hi:'आकलन'}, reports:{en:'Reports',hi:'रिपोर्ट'},
+  prompt:{en:'Tap Teach, Assess or Reports to begin',hi:'शुरू करने के लिए पढ़ाएँ, आकलन या रिपोर्ट चुनें'},
+  inprog:{en:'In progress',hi:'जारी'}, suggested:{en:'Suggested next',hi:'अगला सुझाव'},
+  pending:{en:'Pending review',hi:'समीक्षा शेष'}, viewall:{en:'View all',hi:'सभी देखें'},
+  toreview:{en:'to review',hi:'समीक्षा हेतु'}, soon:{en:'Coming soon',hi:'जल्द आ रहा है'},
+  noprog:{en:'No topics in progress',hi:'कोई विषय जारी नहीं'}, science:{en:'· Science',hi:'· विज्ञान'}
+};
+function done(x,y){return {en:x+' of '+y+' topics done', hi:y+' में से '+x+' विषय पूर्ण'};}
+function recv(x,y){return {en:x+' of '+y+' received', hi:y+' में से '+x+' प्राप्त'};}
+
+var CARDS=[
+ {code:'6A',pct:70,off:39.6,done:done(14,20),teachPill:'2',
+  inprog:[['States of matter','पदार्थ की अवस्थाएँ','Matter around us','हमारे आस-पास के पदार्थ','3,2,1,2,4'],
+          ['Boiling & condensation','क्वथन एवं संघनन','Matter around us','हमारे आस-पास के पदार्थ','2,2,1,1,3']],
+  sugg:[['Separation of substances','पदार्थों का पृथक्करण','Is matter pure?','क्या पदार्थ शुद्ध है?','3,1,1,2,4'],
+        ['Air around us','हमारे चारों ओर वायु','Air around us','हमारे चारों ओर वायु','2,2,0,2,3'],
+        ['Water','जल','Water','जल','2,1,1,1,2']],
+  assess:[['Boiling & condensation','क्वथन एवं संघनन',recv(30,30),22],
+          ['Evaporation','वाष्पीकरण',recv(30,30),8],
+          ['Acids in daily life','दैनिक जीवन में अम्ल',recv(24,30),24]]},
+ {code:'7B',pct:50,off:66,done:done(9,18),teachPill:'1',
+  inprog:[['Friction','घर्षण','Friction','घर्षण','2,2,1,2,3']],
+  sugg:[['Gravitation','गुरुत्वाकर्षण','Gravitation','गुरुत्वाकर्षण','3,2,1,2,4'],
+        ['Simple machines','सरल मशीनें','Work & energy','कार्य एवं ऊर्जा','2,1,2,2,3'],
+        ['Work & energy','कार्य एवं ऊर्जा','Work & energy','कार्य एवं ऊर्जा','2,2,0,1,3']],
+  assess:[['Force & motion','बल एवं गति',recv(26,28),15],
+          ['Friction','घर्षण',recv(20,28),8]]},
+ {code:'8C',pct:48,off:68.8,done:done(11,23),teachPill:'',
+  inprog:[],
+  sugg:[['Cell structure','कोशिका संरचना','Cell – structure and functions','कोशिका – संरचना एवं कार्य','3,2,1,2,3'],
+        ['Tissues','ऊतक','Tissues','ऊतक','2,2,1,1,3'],
+        ['Diversity in living organisms','सजीवों में विविधता','Diversity in living organisms','सजीवों में विविधता','2,1,0,2,3']],
+  assess:[['Matter in our surroundings','हमारे परिवेश में पदार्थ',recv(22,31),12]]},
+ {code:'9A',pct:26,off:97.2,done:done(5,19),teachPill:'1',
+  inprog:[['Atoms & molecules','परमाणु एवं अणु','Atoms and molecules','परमाणु एवं अणु','2,2,1,2,3']],
+  sugg:[['Structure of the atom','परमाणु की संरचना','Structure of the atom','परमाणु की संरचना','3,2,1,1,4'],
+        ['Motion','गति','Motion','गति','2,2,1,2,3'],
+        ['Sound','ध्वनि','Sound','ध्वनि','3,1,2,2,3']],
+  assess:[['Atoms & molecules','परमाणु एवं अणु',recv(18,32),18]]}
+];
+var ASSETS=[['ti-bulb'],['ti-book'],['ti-flask-2'],['ti-target-arrow'],['ti-help-circle']];
+
+function assetsHTML(spec){
+  var c=spec.split(','),out='<div class="assets">';
+  c.forEach(function(n,i){n=parseInt(n,10);if(!n)return;out+='<span class="asset"><i class="ti '+ASSETS[i][0]+'"></i><span class="b">'+n+'</span></span>';});
+  return out+'</div>';
+}
+function topicHTML(t,last){
+  return '<div class="topic"'+(last?' style="border-bottom:none;"':'')+'>'+
+    '<div class="tline"><span class="tt" data-en="'+t[0]+'" data-hi="'+t[1]+'">'+t[0]+'</span><i class="ti ti-chevron-right trowc"></i></div>'+
+    '<div class="tlesson" data-en="'+t[2]+'" data-hi="'+t[3]+'">'+t[2]+'</div>'+assetsHTML(t[4])+'</div>';
+}
+function teachPanel(c){
+  var h='<div class="panel" data-panel="teach" style="display:none;">';
+  h+='<div class="shrow"><span class="sl"><i class="ti ti-progress"></i><span data-en="'+T.inprog.en+'" data-hi="'+T.inprog.hi+'">'+T.inprog.en+'</span></span>'+(c.inprog.length?'<span class="va" data-en="'+T.viewall.en+'" data-hi="'+T.viewall.hi+'">'+T.viewall.en+'</span>':'')+'</div>';
+  if(c.inprog.length){c.inprog.forEach(function(t,i){h+=topicHTML(t,false);});}
+  else{h+='<p style="margin:2px 0 0;font-size:13px;color:var(--tTertiary);" data-en="'+T.noprog.en+'" data-hi="'+T.noprog.hi+'">'+T.noprog.en+'</p>';}
+  h+='<div class="shrow"><span class="sl"><i class="ti ti-arrow-right-circle"></i><span data-en="'+T.suggested.en+'" data-hi="'+T.suggested.hi+'">'+T.suggested.en+'</span></span><span class="va" data-en="'+T.viewall.en+'" data-hi="'+T.viewall.hi+'">'+T.viewall.en+'</span></div>';
+  c.sugg.forEach(function(t,i){h+=topicHTML(t,i===c.sugg.length-1);});
+  return h+'</div>';
+}
+function assessPanel(c){
+  var h='<div class="panel" data-panel="assess" style="display:none;">';
+  h+='<div class="shrow"><span class="sl"><i class="ti ti-checklist"></i><span data-en="'+T.pending.en+'" data-hi="'+T.pending.hi+'">'+T.pending.en+'</span></span><span class="va" data-en="'+T.viewall.en+'" data-hi="'+T.viewall.hi+'">'+T.viewall.en+'</span></div>';
+  c.assess.forEach(function(a,i){
+    var last=i===c.assess.length-1;
+    h+='<div class="arow"'+(last?' style="border-bottom:none;"':'')+'><div style="flex:1;min-width:0;"><div class="atopic" data-en="'+a[0]+'" data-hi="'+a[1]+'">'+a[0]+'</div><div class="meta" data-en="'+a[2].en+'" data-hi="'+a[2].hi+'">'+a[2].en+'</div></div>'+
+      '<div style="text-align:right;flex-shrink:0;"><div class="acount">'+a[3]+'</div><div class="meta" data-en="'+T.toreview.en+'" data-hi="'+T.toreview.hi+'">'+T.toreview.en+'</div></div></div>';
+  });
+  return h+'</div>';
+}
+function cardHTML(c,idx){
+  var teachSeg='<span class="segbtn" data-tab="teach"><i class="ti ti-school"></i><span data-en="'+T.teach.en+'" data-hi="'+T.teach.hi+'">'+T.teach.en+'</span>'+(c.teachPill?'<span class="pp">'+c.teachPill+'</span>':'')+'</span>';
+  var assessSeg='<span class="segbtn" data-tab="assess"><i class="ti ti-checklist"></i><span data-en="'+T.assess.en+'" data-hi="'+T.assess.hi+'">'+T.assess.en+'</span><span class="pp">99+</span></span>';
+  var repSeg='<span class="segbtn" data-tab="reports"><i class="ti ti-chart-histogram"></i><span data-en="'+T.reports.en+'" data-hi="'+T.reports.hi+'">'+T.reports.en+'</span></span>';
+  return '<div class="ta-card">'+
+    '<div class="cardhead" data-card>'+
+      '<div class="crow">'+
+        '<span class="donut"><svg width="52" height="52" viewBox="0 0 52 52" style="transform:rotate(-90deg);"><circle cx="26" cy="26" r="21" fill="none" stroke="var(--track)" stroke-width="8"></circle><circle cx="26" cy="26" r="21" fill="none" stroke="var(--brand)" stroke-width="8" stroke-linecap="round" stroke-dasharray="131.9" stroke-dashoffset="'+c.off+'"></circle></svg><span>'+c.pct+'%</span></span>'+
+        '<span style="flex:1;min-width:0;"><span style="display:block;"><span class="code">'+c.code+'</span><span class="subj" data-en="'+T.science.en+'" data-hi="'+T.science.hi+'">'+T.science.en+'</span></span><span class="cnt"><i class="ti ti-check" style="font-size:14px;"></i><span data-en="'+c.done.en+'" data-hi="'+c.done.hi+'">'+c.done.en+'</span></span></span>'+
+        '<i class="ti ti-plus tgl"></i>'+
+      '</div>'+
+      '<div class="seg">'+teachSeg+assessSeg+repSeg+'</div>'+
+    '</div>'+
+    '<div class="cardbody"'+(idx===0?'':' style="display:none;"')+'>'+
+      '<p class="prompt" data-en="'+T.prompt.en+'" data-hi="'+T.prompt.hi+'">'+T.prompt.en+'</p>'+
+      teachPanel(c)+assessPanel(c)+
+      '<div class="panel" data-panel="reports" style="display:none;"><p class="soon" data-en="'+T.soon.en+'" data-hi="'+T.soon.hi+'">'+T.soon.en+'</p></div>'+
+    '</div>'+
+  '</div>';
+}
+
+document.getElementById('cards').innerHTML=CARDS.map(cardHTML).join('');
+
+var lang='en';
+function greeting(){
+  var h=new Date().getHours(),g,gi,col;
+  if(h>=5&&h<12){g={en:'Good morning',hi:'सुप्रभात'};gi='ti-sun';col='#EF9F27';}
+  else if(h>=12&&h<17){g={en:'Good afternoon',hi:'शुभ दोपहर'};gi='ti-sun';col='#EF9F27';}
+  else if(h>=17&&h<21){g={en:'Good evening',hi:'शुभ संध्या'};gi='ti-sunset-2';col='#D85A30';}
+  else{g={en:'Good night',hi:'शुभ रात्रि'};gi='ti-moon';col='#7F77DD';}
+  var name=lang==='hi'?'स्वाति':'Swati';
+  document.getElementById('greetText').textContent=g[lang]+', '+name;
+  var ic=document.getElementById('greetIcon');ic.className='ti '+gi;ic.style.color=col;ic.style.fontSize='24px';
+}
+function setLang(l){
+  lang=l;document.documentElement.setAttribute('lang',l);
+  document.querySelectorAll('[data-en]').forEach(function(el){el.textContent=l==='hi'?el.getAttribute('data-hi'):el.getAttribute('data-en');});
+  document.querySelectorAll('#langTog span').forEach(function(s){s.classList.toggle('on',s.getAttribute('data-l')===l);});
+  greeting();
+}
+document.querySelectorAll('#langTog span').forEach(function(s){s.addEventListener('click',function(){setLang(s.getAttribute('data-l'));});});
+
+var themeBtn=document.getElementById('themeBtn');
+themeBtn.addEventListener('click',function(){
+  var dark=document.documentElement.getAttribute('data-theme')==='dark';
+  document.documentElement.setAttribute('data-theme',dark?'light':'dark');
+  themeBtn.querySelector('i').className='ti '+(dark?'ti-moon':'ti-sun');
+});
+
+document.querySelectorAll('.ta-card').forEach(function(card,i){
+  var head=card.querySelector('.cardhead'),body=card.querySelector('.cardbody'),tgl=card.querySelector('.tgl');
+  var segs=card.querySelectorAll('.segbtn'),panels=card.querySelectorAll('.panel'),prompt=card.querySelector('.prompt');
+  function setOpen(o){body.style.display=o?'block':'none';tgl.className='ti '+(o?'ti-minus':'ti-plus')+' tgl';}
+  function reset(){segs.forEach(function(c){c.classList.remove('segA');});panels.forEach(function(p){p.style.display='none';});prompt.style.display='block';}
+  function tab(n){prompt.style.display='none';segs.forEach(function(c){c.classList.toggle('segA',c.getAttribute('data-tab')===n);});panels.forEach(function(p){p.style.display=p.getAttribute('data-panel')===n?'block':'none';});}
+  head.addEventListener('click',function(e){if(e.target.closest('.segbtn'))return;var w=body.style.display==='none';setOpen(w);reset();});
+  segs.forEach(function(c){c.addEventListener('click',function(e){e.stopPropagation();setOpen(true);tab(c.getAttribute('data-tab'));});});
+  setOpen(i===0);reset();
+});
+greeting();
+</script>
+</body>
+</html>
